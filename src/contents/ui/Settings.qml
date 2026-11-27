@@ -32,7 +32,6 @@ FormCard.FormCardPage {
             checked: Config.cacheLevel == 0
             onClicked: {
                 Config.cacheLevel = 0;
-                Config.save();
             }
         }
         FormCard.FormRadioDelegate {
@@ -40,7 +39,6 @@ FormCard.FormCardPage {
             checked: Config.cacheLevel == 1
             onClicked: {
                 Config.cacheLevel = 1;
-                Config.save();
             }
         }
         FormCard.FormRadioDelegate {
@@ -48,7 +46,6 @@ FormCard.FormCardPage {
             checked: Config.cacheLevel == 2
             onClicked: {
                 Config.cacheLevel = 2;
-                Config.save();
             }
         }
         FormCard.FormRadioDelegate {
@@ -56,7 +53,6 @@ FormCard.FormCardPage {
             checked: Config.cacheLevel == 3
             onClicked: {
                 Config.cacheLevel = 3;
-                Config.save();
             }
         }
 
@@ -87,7 +83,6 @@ FormCard.FormCardPage {
                             value: Config.cacheSize
                             onValueChanged: {
                                 Config.cacheSize = value;
-                                Config.save();
                             }
                         }
                         Controls.Label {
@@ -143,7 +138,6 @@ FormCard.FormCardPage {
             selectedIndex: Config.startupPage
             onSelectedIndexChanged: {
                 Config.startupPage = selectedIndex;
-                Config.save();
             }
         }
 

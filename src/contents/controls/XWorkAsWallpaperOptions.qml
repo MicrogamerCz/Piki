@@ -43,8 +43,6 @@ Form.FormRadioSelectorDelegate {
             Config.allowR18WorksAsWallpapers = 2;
             break;
         }
-        Config.save();
-
         selectionChanged();
     }
 }
