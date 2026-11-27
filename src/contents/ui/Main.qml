@@ -87,6 +87,10 @@ Kirigami.ApplicationWindow {
     }
 
     Component.onCompleted: Cache.setup().then(pageStack.currentItem.beginLoginProcess)
+    onClosing: function(event: CloseEvent) {
+        event.accepted = true;
+        Config.save();
+    }
 
     Piqi {
         id: piqi

@@ -19,10 +19,19 @@ Kirigami.ScrollablePage {
 
     readonly property int minMargin: 5
     readonly property int maxMargin: 35
-    property real displayMargin: minMargin
+    property int displayMargin: minMargin
+    onDisplayMarginChanged: Config.horizontalViewMargins = displayMargin // ? why it's not saving?
 
     property color viewTextColor: Kirigami.Theme.textColor
+    onViewTextColorChanged: Config.novelTextColor = viewTextColor
     property color viewBackgroundColor: Kirigami.Theme.backgroundColor
+    onViewBackgroundColorChanged: Config.novelBackgroundColor = viewBackgroundColor
+
+    Component.onCompleted: {
+        displayMargin = Config.horizontalViewMargins;
+        viewTextColor = Config.novelTextColor;
+        viewBackgroundColor = Config.novelBackgroundColor;
+    }
 
     NovelProcessor {
         id: np
@@ -84,18 +93,39 @@ Kirigami.ScrollablePage {
                         spacing: Kirigami.Units.smallSpacing
 
                         Controls.Label {
-                            text: "Text color:"
+                            id: txColorLabel
+                            text: i18n("Text color:")
                         }
                         ColorButton {
+                            dialogTitle: txColorLabel.text
                             color: page.viewTextColor
                             onColorChanged: page.viewTextColor = color
                         }
+
                         Controls.Label {
-                            text: "Background color:"
+                            id: bgColorLabel
+                            text: i18n("Background color:")
                         }
                         ColorButton {
+                            dialogTitle: bgColorLabel.text
                             color: page.viewBackgroundColor
                             onColorChanged: page.viewBackgroundColor = color
+                        }
+
+                        Controls.Button {
+                            text: "Default Text Color"
+                            flat: true
+                            onClicked: page.viewTextColor = Kirigami.Theme.textColor
+                        }
+                        Controls.Button {
+                            text: "Default Background Color"
+                            flat: true
+                            onClicked: {
+                                let colorSet = Kirigami.Theme.colorSet;
+                                Kirigami.Theme.colorSet = Kirigami.Theme.View;
+                                page.viewBackgroundColor = Kirigami.Theme.backgroundColor;
+                                Kirigami.Theme.colorSet = colorSet;
+                            }
                         }
                     }
                 }

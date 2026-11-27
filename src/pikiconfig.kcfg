@@ -71,9 +71,21 @@
         </entry>
     </group>
     <group name="Recommended">
-        <entry name="showRankings" type="bool">
+        <entry name="showRankings" type="Bool">
             <label>Selection of </label>
             <default>true</default>
+        </entry>
+    </group>
+    <group name="Novels">
+        <entry name="horizontalViewMargins" type="Int">
+            <label>Multiplier of Kirigami.Units.gridUnit for horizontal text margins</label>
+            <default>5</default>
+        </entry>
+        <entry name="novelTextColor" type="Color">
+            <label>Color of novel text</label>
+        </entry>
+        <entry name="novelBackgroundColor" type="Color">
+            <label>Background color of novel viewer</label>
         </entry>
     </group>
 </kcfg>
