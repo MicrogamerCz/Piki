@@ -11,7 +11,7 @@ depends=(piqi kirigami kirigami-addons ki18n kconfig purpose kcoreaddons qcoro q
 makedepends=(extra-cmake-modules git pkgconf)
 conflicts=(piki)
 provides=(piki)
-source=("git+https://github.com/MicrogamerCz/Piki#branch=rc-0.6.0")
+source=("git+https://github.com/MicrogamerCz/Piki")
 sha256sums=('SKIP')
 
 prepare() {
