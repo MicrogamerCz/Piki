@@ -17,14 +17,15 @@ Kirigami.ScrollablePage {
     property string novel
     onNovelChanged: np.loadNovel(novel)
 
-    readonly property int minMargin: 5
-    readonly property int maxMargin: 35
-    property int displayMargin: minMargin
+    readonly property int minDisplayWidth: 480
+    readonly property real minWidth: 1
+    readonly property real maxWidth: 10
+    property real displayMargin: Config.horizontalViewMargins //minMargin
     onDisplayMarginChanged: Config.horizontalViewMargins = displayMargin // ? why it's not saving?
 
-    property color viewTextColor: Kirigami.Theme.textColor
+    property color viewTextColor: Config.novelTextColor // Kirigami.Theme.textColor
     onViewTextColorChanged: Config.novelTextColor = viewTextColor
-    property color viewBackgroundColor: Kirigami.Theme.backgroundColor
+    property color viewBackgroundColor: Config.novelBackgroundColor // Kirigami.Theme.backgroundColor
     onViewBackgroundColorChanged: Config.novelBackgroundColor = viewBackgroundColor
 
     Component.onCompleted: {
@@ -42,16 +43,23 @@ Kirigami.ScrollablePage {
         anchors.fill: parent
     }
 
-    Kirigami.SelectableLabel {
-        id: novelBody
-        text: np.text
-        color: page.viewTextColor
+    readonly property int displayWidth: displayMargin * ((width - minDisplayWidth) / maxWidth)
 
-        anchors.fill: parent
-        anchors.topMargin: Kirigami.Units.gridUnit
-        anchors.bottomMargin: Kirigami.Units.gridUnit
-        anchors.leftMargin: page.displayMargin * Kirigami.Units.gridUnit
-        anchors.rightMargin: page.displayMargin * Kirigami.Units.gridUnit
+    ColumnLayout {
+        anchors {
+            fill: parent
+            margins: Kirigami.Units.gridUnit
+        }
+
+        Kirigami.SelectableLabel {
+            id: novelBody
+            text: np.text
+            color: page.viewTextColor
+
+            Layout.alignment: Qt.AlignHCenter
+            Layout.preferredWidth: page.minDisplayWidth + page.displayWidth
+            Layout.maximumWidth: parent.width - 2 * parent.anchors.margins
+        }
     }
 
     FloatingToolBar {
@@ -74,14 +82,13 @@ Kirigami.ScrollablePage {
                         }
                         Controls.Slider {
                             Layout.preferredWidth: Kirigami.Units.gridUnit * 10
-                            from: page.minMargin
-                            to: page.maxMargin
-                            stepSize: 1
+                            from: page.minWidth
+                            to: page.maxWidth
                             value: page.displayMargin
                             onValueChanged: page.displayMargin = value
                         }
                         Controls.Label {
-                            text: page.maxMargin - page.displayMargin
+                            text: page.displayMargin.toFixed(2)
                         }
                     }
                 },

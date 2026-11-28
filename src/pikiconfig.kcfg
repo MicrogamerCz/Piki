@@ -77,15 +77,17 @@
         </entry>
     </group>
     <group name="Novels">
-        <entry name="horizontalViewMargins" type="Int">
-            <label>Multiplier of Kirigami.Units.gridUnit for horizontal text margins</label>
-            <default>5</default>
+        <entry name="horizontalViewMargins" type="Double">
+            <label>Sets the width of text on page between page width and minimum width</label>
+            <default>1</default>
         </entry>
         <entry name="novelTextColor" type="Color">
             <label>Color of novel text</label>
+            <default>0,0,0</default>
         </entry>
         <entry name="novelBackgroundColor" type="Color">
             <label>Background color of novel viewer</label>
+            <default>255,255,255</default>
         </entry>
     </group>
 </kcfg>
