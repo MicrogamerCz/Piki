@@ -11,6 +11,8 @@ Unofficial Kirigami client for Pixiv.
 - Setting works as wallpapers (works on KDE and Hyprland only)
 - Opening illustration/manga directly by submitting URL in search bar
 - Configuration of startup page
+- Configurable Novel reader
+- Fully native app
 
 (+ basic browsing, follows, bookmarks)
 
@@ -80,9 +82,7 @@ Code/translation contributions are welcome, as well as independent testing.
 # (A lot of) TODOs
 - Fixes
   - Typos in original strings or Czech translations
-  - Novels feeds not loading
 - General
-  - [x] Rewrite login process to remove dependency on QtWebEngine
   - [x] Improve performance (especially after navigating a few feed pages)
   - [ ] Rewrite SelectionButtons to work based on index (or use different control)
   - [ ] Create templates for certain SelectionButtons implementations, they aren't much different from each other
@@ -102,7 +102,7 @@ Code/translation contributions are welcome, as well as independent testing.
   - [ ] More appropriate icon for fanbox link
   - [ ] Add buttons for other social media (twitter, pawoo, etc. like on web client)
 - Novel page
-  - [ ] Custom viewer parsed from the DOM
+  - [x] Improve novel reader
 - Welcome
   - [ ] Setup showing user the interface
   - [ ] Showing privacy policy popup (same as in the official app)(?)
