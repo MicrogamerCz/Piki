@@ -18,7 +18,7 @@ Kirigami.ApplicationWindow {
     title: i18n("Piki")
     minimumWidth: Kirigami.Units.gridUnit * 20
     minimumHeight: Kirigami.Units.gridUnit * 20
-    pageStack.anchors.leftMargin: sidebar.x + 250
+    pageStack.anchors.leftMargin: sidebar.x + sidebar.width
 
     property string currentPage: pageStack.currentItem?.title ?? ""
 
@@ -87,6 +87,10 @@ Kirigami.ApplicationWindow {
     }
 
     Component.onCompleted: Cache.setup().then(pageStack.currentItem.beginLoginProcess)
+    onClosing: function(event: CloseEvent) {
+        event.accepted = true;
+        Config.save();
+    }
 
     LoginProcessor {
         id: loginProcessor
