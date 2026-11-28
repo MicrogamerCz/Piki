@@ -84,6 +84,19 @@ SPDX-FileCopyrightText: 2025 Micro <microgamercz@proton.me>
    </branding>
 
    <releases>
+    <release version="0.6.0" date="2026-11-28">
+        <url
+                type="details"
+            >https://github.com/MicrogamerCz/Piki/releases/tag/0.6.0</url>
+        <description>
+            <ul>
+              <li
+                    >Added native Novel reader (with reader width, text and background color config)</li>
+              <li>Rewrote login flow to remove dependency on Qt WebEngine</li>
+              <li>Significantly reduced size of the Flatpak bundle</li>
+            </ul>
+        </description>
+    </release>
     <release version="0.5.0" date="2026-09-11">
         <url
                 type="details"
