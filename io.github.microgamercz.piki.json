@@ -2,8 +2,6 @@
     "id": "io.github.microgamercz.piki",
     "runtime": "org.kde.Platform",
     "runtime-version": "6.11",
-    "base": "io.qt.qtwebengine.BaseApp",
-    "base-version": "6.11",
     "sdk": "org.kde.Sdk",
     "command": "piki",
     "finish-args": [
