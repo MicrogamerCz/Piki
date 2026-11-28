@@ -20,12 +20,13 @@ Kirigami.ScrollablePage {
     readonly property int minDisplayWidth: 480
     readonly property real minWidth: 1
     readonly property real maxWidth: 10
-    property real displayMargin: Config.horizontalViewMargins //minMargin
-    onDisplayMarginChanged: Config.horizontalViewMargins = displayMargin // ? why it's not saving?
+    readonly property int displayWidth: displayMargin * ((width - minDisplayWidth) / maxWidth)
+    property real displayMargin: Config.horizontalViewMargins
+    onDisplayMarginChanged: Config.horizontalViewMargins = displayMargin
 
-    property color viewTextColor: Config.novelTextColor // Kirigami.Theme.textColor
+    property color viewTextColor: Config.novelTextColor
     onViewTextColorChanged: Config.novelTextColor = viewTextColor
-    property color viewBackgroundColor: Config.novelBackgroundColor // Kirigami.Theme.backgroundColor
+    property color viewBackgroundColor: Config.novelBackgroundColor
     onViewBackgroundColorChanged: Config.novelBackgroundColor = viewBackgroundColor
 
     Component.onCompleted: {
@@ -42,8 +43,6 @@ Kirigami.ScrollablePage {
         color: page.viewBackgroundColor
         anchors.fill: parent
     }
-
-    readonly property int displayWidth: displayMargin * ((width - minDisplayWidth) / maxWidth)
 
     ColumnLayout {
         anchors {
