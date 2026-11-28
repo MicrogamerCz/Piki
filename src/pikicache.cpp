@@ -11,6 +11,8 @@
 
 Cache::Cache(QObject *parent)
     : QObject(parent)
+    , m_currentUser(nullptr)
+    , m_otherUsers()
     , m_suggestedTags(new PikiTags(this))
     , m_historyTags(new PikiTags(this))
     , m_selectedTags(new PikiTags(this))
@@ -34,13 +36,25 @@ QCoro::Task<> Cache::setupTask()
 
 QCoro::QmlTask Cache::setCurrentUser(PikiUser *user)
 {
-    m_currentUser = user;
-    Q_EMIT currentUserChanged();
     return setCurrentUserTask(user);
 }
 QCoro::QmlTask Cache::removeUser(User *user)
 {
-    return database->execute("DELETE FROM accounts WHERE id = ?", user->m_id);
+    return removeUserTask(user);
+}
+QCoro::Task<bool> Cache::removeUserTask(User *user)
+{
+    qDebug() << "1? → " << (user == nullptr);
+    qDebug() << "1 → " << user->m_account;
+    qDebug() << "2? → " << (m_currentUser == nullptr);
+    qDebug() << "2 → " << m_currentUser->m_account;
+    bool removingCurrentUser = user->m_account == m_currentUser->m_account;
+    qDebug() << removingCurrentUser;
+
+    co_await database->execute("DELETE FROM accounts WHERE id = ?", user->m_id);
+    co_await refreshUsersTask();
+
+    co_return removingCurrentUser;
 }
 
 QCoro::QmlTask Cache::getTagHistory() const
@@ -118,12 +132,12 @@ QCoro::Task<> Cache::refreshUsersTask()
 }
 QCoro::Task<> Cache::setCurrentUserTask(PikiUser *user)
 {
-    co_await database->execute("INSERT INTO accounts (id, name, account, pfp) VALUES (?, ?, ?, ?);",
+    co_await database->execute("UPDATE accounts SET is_primary = 0;");
+    co_await database->execute("INSERT OR REPLACE INTO accounts (id, name, account, pfp, is_primary) VALUES (?, ?, ?, ?, 1);",
                                user->m_id,
                                user->m_name,
                                user->m_account,
                                user->m_profileImageUrls->m_px50);
-    co_await database->execute("UPDATE accounts SET is_primary = (account = ?);", user->m_account);
     co_await refreshUsersTask();
 }
 QCoro::Task<> Cache::getTagHistoryTask() const

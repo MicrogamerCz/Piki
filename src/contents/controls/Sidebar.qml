@@ -40,7 +40,12 @@ Rectangle {
     }
     function removeAccount(data) {
         reloadingAccount = true;
-        Cache.removeUser(data ?? piqi.user).then(() => {
+        Cache.removeUser(data ?? piqi.user).then(removingCurrent => {
+            if (!removingCurrent) {
+                reloadingAccount = false;
+                return;
+            }
+
             if (Cache.otherUsers.length > 0)
                 switchAccount(LoginHandler.otherUsers[0]);
             else {
@@ -211,9 +216,10 @@ Rectangle {
             Layout.rightMargin: Kirigami.Units.smallSpacing
             Layout.leftMargin: Kirigami.Units.smallSpacing
         }
+        // TODO: instantiate once currentUser exists
         SidebarButton {
-            text: piqi.user?.name ?? ""
-            icon.source: (piqi.user == null) ? accountDialog.defaultPfp : piqi.user?.profileImageUrls?.px50 ?? ""
+            text: Cache.currentUser?.name ?? ""
+            icon.source: Cache.currentUser?.profileImageUrls?.px50 ?? "../assets/pixiv_no_profile.png"
             onPressAndHold: {
                 if (LoginHandler.keyringProviderInstalled)
                     accountDialog.open();

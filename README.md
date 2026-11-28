@@ -86,7 +86,6 @@ Code/translation contributions are welcome, as well as independent testing.
   - [x] Improve performance (especially after navigating a few feed pages)
   - [ ] Rewrite SelectionButtons to work based on index (or use different control)
   - [ ] Create templates for certain SelectionButtons implementations, they aren't much different from each other
-  - [ ] Account settings
   - [ ] Cropping for "Set as wallpaper" share option when there's a mismatch between the aspect ratio of the image and the monitor
   - [ ] Use more integrated controls (such as StatefulWindow instead of ApplicationWindow)
   - [ ] Messages as on web client

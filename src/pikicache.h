@@ -51,6 +51,7 @@ private:
 
     QCoro::Task<> refreshUsersTask();
     QCoro::Task<> setCurrentUserTask(PikiUser *user);
+    QCoro::Task<bool> removeUserTask(User *user);
 
     QCoro::Task<> getTagHistoryTask() const;
     QCoro::Task<> pushTagHistoryTask() const;
