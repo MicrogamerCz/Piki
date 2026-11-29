@@ -61,18 +61,18 @@ SPDX-FileCopyrightText: 2025 Micro <microgamercz@proton.me>
    <screenshots>
      <screenshot type="default">
        <image
-            >https://raw.githubusercontent.com/MicrogamerCz/Piki/0.5.0/screenshots/2_home_light.png</image>
+            >https://raw.githubusercontent.com/MicrogamerCz/Piki/0.6.0/screenshots/2_home_light.png</image>
         <caption>Home page with feed in adaptive grid layout</caption>
      </screenshot>
      <screenshot>
        <image
-            >https://raw.githubusercontent.com/MicrogamerCz/Piki/0.5.0/screenshots/3_illust_view_light.png</image>
+            >https://raw.githubusercontent.com/MicrogamerCz/Piki/0.6.0/screenshots/3_illust_view_light.png</image>
         <caption
             >Illustration page, with pages on the left side and work info, related works, etc. on the right side</caption>
      </screenshot>
      <screenshot>
        <image
-            >https://raw.githubusercontent.com/MicrogamerCz/Piki/0.5.0/screenshots/4_profile_view_light.png</image>
+            >https://raw.githubusercontent.com/MicrogamerCz/Piki/0.6.0/screenshots/4_profile_view_light.png</image>
         <caption
             >Page showing user info and illustration, manga or novel feeds</caption>
      </screenshot>
